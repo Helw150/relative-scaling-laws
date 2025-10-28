@@ -1,0 +1,54 @@
+[project]
+name = "my-marimo-project"
+version = "0.1.0"
+description = "Marimo notebooks that import logic from utils/"
+requires-python = ">=3.10"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+
+dependencies = [
+  "marimo>=0.15.2",
+  "plotly>=5.22.0",
+  "pandas>=2.2.0",
+  "numpy>=1.26.0",
+  "kaleido>=0.2.1",
+  "orjson>=3.10.0",
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.30.0",
+  "wandb>=0.21.3",
+  "jax>=0.6.2",
+  "jaxopt>=0.8.5",
+  "html5lib>=1.1",
+  "bs4>=0.0.2",
+  "statsmodels>=0.14.5",
+  "lxml>=6.0.1",
+]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.4.0", "black>=24.3.0", "pytest>=8.0.0", "pre-commit>=3.7.0", "python-lsp-server>=1.13.1"]
+
+[tool.uv]
+managed = true
+
+# 👇 Marimo runtime: make utils/ importable and auto-rerun affected cells on save
+[tool.marimo.runtime]
+pythonpath = ["utils", "experiments"]
+watcher_on_save = "autorun"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+
+# Package the local `utils/` module so `uv sync` installs it.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["utils"]
