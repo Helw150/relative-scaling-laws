@@ -1,6 +1,6 @@
 # Relative Scaling Laws for LLMs
 
-This repo contains the analysis and plotting code, plus the LaTeX source, for the paper “Relative Scaling Laws for LLMs.” The full paper can be found at (ArXiV Link Coming Soon).
+This repo contains the analysis and plotting code, plus the LaTeX source, for the paper “Relative Scaling Laws for LLMs.” The full paper can be found at https://arxiv.org/abs/2510.24626.
 
 This repo is just for the analysis code! Trainin code can be found in the [Marin project](https://github.com/marin-community/marin/blob/main/experiments/isoflop_sweep.py). The full set of ISOFlop models can be found on [HuggingFace](https://huggingface.co/collections/marin-community/all-marin-isoflops).
 
@@ -68,5 +68,14 @@ Each command executes a Marimo notebook and saves figures. Use either `marimo ru
   - `speedrun.pdf`
 
 ## Citation
-
-ArXiv Citation Coming Soon!
+```bibtex
+@misc{held2025relativescalinglawsllms,
+      title={Relative Scaling Laws for LLMs}, 
+      author={William Held and David Hall and Percy Liang and Diyi Yang},
+      year={2025},
+      eprint={2510.24626},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2510.24626}, 
+}
+```
